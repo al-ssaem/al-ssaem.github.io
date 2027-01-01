@@ -320,7 +320,7 @@ let camR=18.5;
 
 /* one gesture plays one step at a steady pace: [from, to, seconds] */
 const hold=[.8,.8,.8,.8,.8,.8],caps=[...document.querySelectorAll('.cap')],stops=[0,1.336,1.8,2.8,3.8,4.36,4.8,5.8],LAST=stops.length-1;
-const RATE=[[0,.8,.4],[.8,1,2.2],[1,1.336,1.7],[1.336,1.8,3],[1.8,2,1.8],[2,2.8,8],[2.8,3,1.6],[3,3.8,2.6],[3.8,4,1.6],[4,4.36,4.5],[4.36,4.8,2],[4.8,5,2],[5,5.8,2.6]];
+const RATE=[[0,.8,.4],[.8,1,2.2],[1,1.336,1.7],[1.336,1.8,3],[1.8,2,1.5],[2,2.2667,2.3],[2.2667,2.5333,1.7],[2.5333,2.8,1.5],[2.8,3,1.6],[3,3.8,2.6],[3.8,4,1.6],[4,4.36,4.5],[4.36,4.8,2],[4.8,5,2],[5,5.8,2.6]];
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,stopNow=0,fast=1,last=0,acc=0,cnt=0,slow=0,auto=true;if(calm)born=1;
 const busy=()=>cur!==stops[stopNow],label=()=>{const w=busy()?'건너뛰기':stopNow<LAST?'다음 장면':'소개 보기';if($('next').textContent!==w)$('next').textContent=w};
 const go=d=>{if(busy()){fast=6;return}
