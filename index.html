@@ -19,15 +19,16 @@ body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:1
 .lab.big{font-size:clamp(17px,1.7vw,23px);font-weight:700}
 .lab.sun{color:#b94700}.lab.pen{color:var(--pen)}
 main{position:relative;pointer-events:none}
-main>section{position:relative}
-#s1{height:170vh}#s2{height:330vh}#s3{height:400vh}#s4{height:230vh}#s5{height:330vh}#s6{height:200vh}
-.cap{position:sticky;top:0;height:100vh;height:100svh;padding:clamp(24px,6vh,60px) var(--side);overflow:hidden}
+main>section{position:absolute;inset:0}
+main{height:100vh;height:100svh;overflow:hidden}
+.cap{position:absolute;inset:0;padding:clamp(24px,6vh,60px) var(--side);overflow:hidden}
 h1,h2{margin:0;font-size:clamp(26px,3.3vw,46px);line-height:1.28;font-weight:680;letter-spacing:-.03em;text-wrap:balance}
 .cap h1,.cap h2{max-width:15em}
 .cap h1,.cap h2,.cap p{text-shadow:0 0 6px var(--paper),0 0 6px var(--paper),0 0 10px var(--paper),0 0 14px var(--paper),0 0 20px var(--paper)}
 #s1 h1{max-width:9.5em;font-size:clamp(32px,4.9vw,70px);line-height:1.2}
 h2 span{display:block}
-.cap p{text-wrap:balance;margin:0 0 .7em;font-size:16px;font-weight:600;color:var(--pen)}
+.cap p{text-wrap:balance;margin:0 0 .7em;font-size:16px;font-weight:600;color:var(--ink)}
+.cap>p:first-child{width:fit-content;max-width:calc(100% + 24px);margin-left:-12px;padding:5px 12px;border-radius:4px;background:var(--paper);font-size:clamp(16px,1.5vw,21px);font-weight:700;line-height:1.45}
 .cap .foot,.tool p{width:fit-content;padding:8px 14px;margin-left:-14px!important;background:#f4f2ebee;border-radius:4px}.cap .foot{position:absolute;left:var(--side);right:var(--side);bottom:clamp(20px,5vh,44px);margin:0;max-width:32em;color:var(--ink);font-weight:500}
 .tool{position:absolute;left:var(--side);right:var(--side);bottom:clamp(20px,5vh,44px);display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;visibility:hidden}
 .tool p{margin:0;max-width:34em;color:var(--ink);font-weight:500}.tool b{display:block;font-size:20px;font-weight:700}
@@ -36,6 +37,8 @@ button:hover,.skip:hover{background:var(--ink);color:var(--paper)}
 button:disabled{opacity:.35;cursor:default;background:var(--paper);color:var(--ink)}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 .skip{position:fixed;z-index:3;right:var(--side);top:clamp(20px,5vh,44px)}
+#next{position:fixed;z-index:1;right:var(--side);bottom:clamp(20px,5vh,44px);background:var(--ink);color:var(--paper)}#next:hover{background:var(--pen)}#next.off{opacity:0;visibility:hidden}
+#stage{cursor:pointer;touch-action:manipulation}
 .skip.off{opacity:0;visibility:hidden}
 #intro{position:relative;z-index:2;background:var(--paper);padding:clamp(64px,12vh,130px) var(--side) 72px;border-top:2px solid var(--pen)}
 #intro>*{max-width:1080px;margin-inline:auto}
@@ -49,17 +52,18 @@ dd small{font-size:15px;color:#46507f}
 .contact{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;padding:18px 0;margin-bottom:40px;border-top:1px solid #b9c0d8}.contact p{display:flex;flex-wrap:wrap;gap:2px 16px;margin:0;font-size:20px}.contact a{color:var(--pen);text-underline-offset:4px;user-select:all}
 .win{display:block;width:fit-content;margin:4px 0 2px;padding-left:12px;border-left:3px solid var(--sun);font-weight:700}
 dialog{width:min(1100px,94vw,calc((94vh - 84px)*1.69));max-height:94vh;padding:0;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:inherit}
+html:has(dialog[open]){overflow:hidden}
 dialog::backdrop{background:#18245cb8}
 dialog img{display:block;width:100%;aspect-ratio:1280/757}
 dialog div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px}dialog p{flex:1 1 12em;margin:0;font-weight:600}
-.flat #stage{display:none}.flat main>section{height:auto!important}.flat .cap{position:static;height:auto;padding-block:48px}.flat .cap .foot,.flat .tool{position:static;visibility:visible;margin-top:16px}.flat h2 span{opacity:1!important}
-@media(max-width:640px){.cap{padding-top:84px}.skip{top:18px}dl>div{grid-template-columns:1fr}.lab{font-size:13px}#intro{padding-top:88px}}
+.flat #stage{display:none}.flat main{height:auto}.flat main>section{position:static}.flat #next{display:none}.flat .cap{position:static;height:auto;opacity:1!important;padding-block:48px}.flat .cap .foot,.flat .tool{position:static;visibility:visible;margin-top:16px}.flat h2 span{opacity:1!important}
+@media(max-width:640px){.cap .foot,.tool{bottom:88px}.cap>p:first-child{font-size:15px;letter-spacing:-.02em}.cap{padding-top:84px}.skip{top:18px}dl>div{grid-template-columns:1fr}.lab{font-size:13px}#intro{padding-top:88px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <div id="stage" aria-hidden="true"></div>
 <a class="skip" href="#intro">바로 소개 보기</a>
 <main>
-<section id="s1"><div class="cap"><p>알쌤의 중·고등 PBL 수업 · 데이터, 피지컬 코딩, AI</p><h1>경기당 2.3골을 넣는 팀, 승률은 몇 %일까요?</h1><p class="foot">아래로 스크롤하면 교실에 불이 켜집니다.</p></div></section>
+<section id="s1"><div class="cap"><p>알쌤의 중·고등 PBL 수업 · 데이터, 피지컬 코딩, AI</p><h1>경기당 2.3골을 넣는 팀, 승률은 몇 %일까요?</h1><p class="foot">화면을 누르거나 아래로 넘기면 교실에 불이 켜집니다.</p></div></section>
 <section id="s2"><div class="cap"><p>데이터 분석 및 예측 모델 생성 · 고등학교</p><h2><span id="a1">AI 예측 64.5%, 실제 63.6%.</span><span id="a2">차이가 나는 이유를 데이터에서 찾습니다.</span></h2><p class="foot" id="a3">축구를 주제로 한 고1 수업의 예입니다. 점 하나가 한 팀이며, 2018년 이후 국가대표 경기 기록에서 194개 팀을 분석했습니다.</p></div></section>
 <section id="s3"><div class="cap"><p>아두이노 스마트팜 · 중학교 블록 코딩, 고등학교 C</p><h2><span id="l1">불이 켜지지 않습니다.</span><span id="l2">끊긴 곳을 찾아 다시 연결합니다.</span></h2></div></section>
 <section id="s4"><div class="cap"><h2>질문과 시도, 고친 이유를 수업마다 기록합니다.</h2><p class="foot">교사의 관찰과 평가에 참고할 수 있는 자료가 됩니다.</p></div></section>
@@ -68,6 +72,7 @@ dialog div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 
 <div class="tool" id="t2"><p><b>포트폴리오 워크숍</b>질문에 답하면서 자기 경험을 정리하고 포트폴리오를 만듭니다.</p><button data-v="port">화면 크게 보기</button></div></div></section>
 <section id="s6"><div class="cap"><p>PBL · 프로젝트 기반 수업</p><h2>과정이 쌓이는 수업을 합니다.</h2></div></section>
 </main>
+<button id="next">다음 장면</button>
 <section id="intro">
 <h2><span style="display:block">로봇과 IoT 장치, 미디어 아트를 만들고, 데이터를 분석해 우리 주위의 문제를 해결합니다.</span></h2>
 <h3>학교급별 수업</h3>
@@ -84,7 +89,7 @@ dialog div{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 
 </dl>
 <h3>강의 문의</h3>
 <div class="contact"><p><b>알쌤</b><a id="mail" href="mailto:iykyk.ssaem@gmail.com">iykyk.ssaem@gmail.com</a></p><button id="copy">주소 복사</button></div>
-<p><a class="skip" style="position:static" href="#s1">처음부터 다시 보기</a></p>
+<p><a class="skip" id="again" style="position:static" href="#s1">처음부터 다시 보기</a></p>
 </section>
 <dialog id="view"><img id="vi" alt=""><div><p id="vt"></p><button id="vp">이전</button><button id="vn">다음</button><button id="vx">닫기</button></div></dialog>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
@@ -97,7 +102,7 @@ const sets={pico:[['p0','피코 클래스 1/4: 부품 배치'],['p1','피코 클
 const show=()=>{$('vi').src=IMG[vs[vi][0]];$('vi').alt=$('vt').textContent=vs[vi][1];$('vp').hidden=$('vn').hidden=vs.length<2;$('vp').disabled=vi<1;$('vn').disabled=vi>=vs.length-1};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{vs=sets[b.dataset.v];vi=0;show();$('view').showModal()});
 $('vp').onclick=()=>{vi--;show()};$('vn').onclick=()=>{vi++;show()};$('vx').onclick=()=>$('view').close();$('view').onclick=e=>{if(e.target===$('view'))$('view').close()};
-new IntersectionObserver(e=>document.querySelector('.skip').classList.toggle('off',e[0].isIntersecting)).observe($('intro'));
+new IntersectionObserver(e=>{for(const b of[document.querySelector('.skip'),$('next')])b.classList.toggle('off',e[0].isIntersecting)},{rootMargin:'0px 0px -80px'}).observe($('intro'));
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){document.body.classList.add('flat')}
 if(R){
 stage.append(R.domElement);
@@ -224,7 +229,7 @@ head('질문',110);x.fillStyle='#fffdf6';x.font='600 66px '+F;x.fillText('득점
 head('시도',860);plot(x,870,170,540,370,'#ffc58f','#fffdf6',6);
 head('고친 이유',1590);gap(x,1595,250,520,'#fffdf6','#ff9a4a',13);x.fillStyle='#fffdf6';x.font='600 66px '+F;x.fillText('선 하나가 빠져',1590,442);x.fillText('불이 꺼져 있었다',1590,532)});
 document.fonts&&document.fonts.load('700 76px "Pretendard Variable"','질문시도고친이유승률').then(()=>{Tq.redo();Tb.redo();dirty=true}).catch(()=>{});
-const pics={};for(const k in IMG){const im=new Image(),t=new THREE.Texture(im);t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=8;im.onload=()=>{t.needsUpdate=true;dirty=true};im.src=IMG[k];pics[k]=t}
+const pics={};for(const k in IMG){const im=new Image(),t=new THREE.Texture(im);t.minFilter=THREE.LinearMipmapLinearFilter;t.anisotropy=8;im.onload=()=>{t.needsUpdate=true;R.initTexture(t);dirty=true};im.src=IMG[k];pics[k]=t}
 const board=new THREE.Mesh(new THREE.PlaneGeometry(4.52,1.285),new THREE.ShaderMaterial({transparent:true,uniforms:{tex:{value:Tb},on:{value:0},rev:{value:0},full:FULL},vertexShader:`varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
 fragmentShader:`uniform sampler2D tex;uniform float on,rev,full;varying vec2 u;void main(){vec3 b=mix(vec3(.11,.2,.55),vec3(.16,.38,.31),full);vec4 t=texture2D(tex,u);float k=t.a*smoothstep(u.x-.015,u.x+.015,rev*1.04-.02);gl_FragColor=vec4(mix(b,t.rgb/max(t.a,.01),k),on);}`}));
 board.position.set(.2,1.725,-3.975);board.renderOrder=3;S.add(board);
@@ -241,7 +246,7 @@ const axisL=[lab('경기당 득점',V(GX(2.5),GY(0),CZ),'',-76,46),lab('승률',
 const gapL=[lab('AI 예측 64.5%',V(GX(2.3),GY(tv),CZ),'big pen',26,-34),lab('실제 63.6%',V(GX(2.3),GY(63.6),CZ),'big sun',26,8)];
 
 const mat=new THREE.Matrix4(),q0=new THREE.Quaternion(),sc=V(),po=V(),tg=V();let W=1,Hh=1,dpr=Math.min(devicePixelRatio||1,1.5),asp=1,tall=false,dirty=true,idle=0;
-const size=()=>{W=stage.clientWidth;Hh=stage.clientHeight;R.setPixelRatio(dpr);R.setSize(W,Hh,false);res.value.set(W*dpr,Hh*dpr);px.value=dpr*Math.max(.95,Math.min(1.5,Math.min(W/1000,Hh/620)));asp=cam.aspect=W/Hh;tall=asp<1;metrics();dirty=true};
+const size=()=>{W=stage.clientWidth;Hh=stage.clientHeight;R.setPixelRatio(dpr);R.setSize(W,Hh,false);res.value.set(W*dpr,Hh*dpr);px.value=dpr*Math.max(.95,Math.min(1.5,Math.min(W/1000,Hh/620)));asp=cam.aspect=W/Hh;tall=asp<1;dirty=true};
 const inv=y=>{let a=0,b=1;for(let i=0;i<18;i++){const m=(a+b)/2;ez(m)<y?a=m:b=m}return a};
 
 /* scene 3 keeps its own clock, 2 to 11; returns its camera */
@@ -302,6 +307,7 @@ Axis.u.draw.value=ez(seg(.55,1,Q(0)))*(1-seg(0,.4,Q(1)));Fit.u.draw.value=ez(seg
 $('a1').style.opacity=seg(.68,.76,P(1))*(1-.72*seg(.84,.92,P(1)));$('a2').style.opacity=seg(.84,.92,P(1));$('a3').style.opacity=1-seg(.42,.52,P(1));
 /* blackboard */
 board.material.uniforms.on.value=seg(.45,.9,Q(2))*(1-seg(.2,.7,Q(3))*(1-seg(.2,.7,Q(4))));board.visible=Q(2)>.4;const b=P(3);board.material.uniforms.rev.value=tall?seg(.6,1,Q(2))*.33+seg(.15,.42,b)*.33+seg(.55,.85,b)*.34:seg(.75,1,Q(2))*.3+seg(0,.3,b)*.3+seg(.38,.72,b)*.4;
+caps.forEach((c,j)=>c.style.opacity=(j?seg(j-.09,j-.01,G):1)*(j<5?1-seg(j+.8,j+.88,G):1));
 /* tools */
 const a=P(4);$('t1').style.visibility=i===4&&a<.5?'visible':'hidden';$('t2').style.visibility=i===4&&a>=.5?'visible':'hidden';
 /* camera */
@@ -312,21 +318,34 @@ for(const[L,o]of[[axisL,ao],[gapL,go]])for(const l of L){l.e.style.opacity=o;if(
 R.render(S,cam)};
 let camR=18.5;
 
-/* scroll position to scene number */
-const endCap=document.querySelector('#s6 .cap'),secs=[...document.querySelectorAll('main>section')],hold=[1,1,1,1,1,1];let tops=[],hs=[];
-const metrics=()=>{const vh=innerHeight;tops=secs.map(s=>s.offsetTop);hs=secs.map(s=>s.offsetHeight);hs.forEach((h,i)=>hold[i]=Math.max(.2,(h-vh*(i<5?1:1))/h))};
-const goal=()=>{const y=scrollY;let i=0;while(i<5&&y>=tops[i+1])i++;return Math.min(i+(i<5?.99999:hold[5]),i+Math.max(0,(y-tops[i])/hs[i]))};
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,last=0,acc=0,cnt=0,slow=0,auto=true;if(calm)born=1;
-const loop=t=>{requestAnimationFrame(loop);const g=(t-last)/1000,dt=Math.min(.05,g);last=t;if(!auto||document.hidden||$('view').open)return;
-/* once its text has left the screen the last caption is hidden; Chromium otherwise clips the canvas under it */
-endCap.style.visibility=scrollY>tops[5]+hs[5]-innerHeight*(tall?.7:.78)?'hidden':'';
-const want=goal(),d=want-cur,hid=scrollY>tops[5]+hs[5]+40;if(hid){cur=want;return}
+/* one gesture plays one step at a steady pace: [from, to, seconds] */
+const hold=[.8,.8,.8,.8,.8,.8],caps=[...document.querySelectorAll('.cap')],stops=[0,1.336,1.8,2.8,3.8,4.36,4.8,5.8],LAST=stops.length-1;
+const RATE=[[0,.8,.4],[.8,1,2.2],[1,1.336,1.7],[1.336,1.8,3],[1.8,2,1.8],[2,2.8,8],[2.8,3,1.6],[3,3.8,2.6],[3.8,4,1.6],[4,4.36,4.5],[4.36,4.8,2],[4.8,5,2],[5,5.8,2.6]];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let cur=0,stopNow=0,fast=1,last=0,acc=0,cnt=0,slow=0,auto=true;if(calm)born=1;
+const busy=()=>cur!==stops[stopNow],label=()=>{const w=busy()?'건너뛰기':stopNow<LAST?'다음 장면':'소개 보기';if($('next').textContent!==w)$('next').textContent=w};
+const go=d=>{if(busy()){fast=6;return}
+if(d>0&&stopNow===LAST){$('intro').scrollIntoView();return}
+stopNow=Math.max(0,Math.min(LAST,stopNow+d));fast=d<0?4:1;label()};
+const advance=dt=>{const t=stops[stopNow];if(calm){cur=t;return}let left=dt*fast;while(left>1e-9&&cur!==t){const up=t>cur,k=RATE.find(k=>up?cur>=k[0]&&cur<k[1]:cur>k[0]&&cur<=k[1]),v=(k[1]-k[0])/(k[2]*(tall&&k[0]===3?2.5:1)),e=up?Math.min(t,k[1]):Math.max(t,k[0]),need=Math.abs(e-cur)/v;if(need<=left){cur=e;left-=need}else{cur+=(up?1:-1)*v*left;left=0}}};
+const loop=t=>{requestAnimationFrame(loop);const g=(t-last)/1000,dt=Math.min(.05,g);last=t;if(!auto||document.hidden||$('view').open||scrollY>innerHeight)return;
 if(born<1){born=Math.min(1,born+dt/1.5);dirty=true}
-cur=calm||Math.abs(d)<2e-4?want:cur+d*(1-Math.exp(-dt*8));
-const alive=!calm&&((cur>2.7&&cur<3.2)||(cur>4&&cur<5));if(alive)idle+=dt;if(!alive&&!dirty&&d===0)return;dirty=false;draw(cur);
-if(g<.5&&d!==0){acc+=g;cnt++;if(acc>.8){slow=cnt/acc<28?slow+1:0;if(slow>1&&dpr>1){dpr=1;slow=0;size()}acc=cnt=0}}};
-new ResizeObserver(size).observe(stage);addEventListener('load',()=>{metrics();dirty=true});size();
-window.__at=(i,p,q=0)=>{auto=false;born=1;draw(i+(q?hold[i]+(1-hold[i])*q*.9999:hold[i]*p*.9999));return i};
+const was=cur;advance(dt);label();const moved=cur!==was,alive=!calm&&((cur>2.7&&cur<3.2)||(cur>4&&cur<5));if(alive)idle+=dt;if(!alive&&!dirty&&!moved)return;dirty=false;draw(cur);
+if(g<.5&&moved){acc+=g;cnt++;if(acc>.8){slow=cnt/acc<28?slow+1:0;if(slow>1&&dpr>1){dpr=1;slow=0;size()}acc=cnt=0}}};
+/* wheel, swipe, tap, keys. While a scene plays only the buttons respond; the page itself scrolls after the last scene */
+const atTop=()=>scrollY<=2,mine=d=>atTop()&&!$('view').open&&(d>0?stopNow<LAST||cur<stops[LAST]-1e-6:stopNow>0);let wheelAt=0,fireAt=0,own=false;
+addEventListener('wheel',e=>{if(e.ctrlKey||!e.deltaY)return;const d=e.deltaY>0?1:-1,now=e.timeStamp,fresh=now-wheelAt>160&&now-fireAt>450;wheelAt=now;if(atTop()&&busy()&&!$('view').open){e.preventDefault();fireAt=now;own=true;return}
+if(!mine(d)){if(own&&!fresh&&d>0)e.preventDefault();else{own=false;fireAt=now}return}
+e.preventDefault();if(fresh||(now-fireAt>1200&&Math.abs(e.deltaY)>=80&&cur===stops[stopNow])){fireAt=now;own=true;go(d)}},{passive:false});
+let ty=null,done=false;
+addEventListener('touchstart',e=>{ty=e.touches.length===1&&atTop()&&!$('view').open?e.touches[0].clientY:null;done=false},{passive:true});
+addEventListener('touchmove',e=>{if(ty===null||e.touches.length>1)return;const m=ty-e.touches[0].clientY;if(!done&&busy())done=true;if(!done&&!mine(m>0?1:-1)){if(Math.abs(m)>6)ty=null;return}
+if(e.cancelable)e.preventDefault();if(!done&&Math.abs(m)>32){done=true;go(m>0?1:-1)}},{passive:false});
+stage.onclick=()=>{if(atTop()&&!busy())go(1)};$('next').onclick=()=>go(1);
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const d={ArrowDown:1,ArrowRight:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(!d||(e.key===' '&&e.target.closest('button,a')))return;if(atTop()&&busy()&&!$('view').open){e.preventDefault();return}if(!mine(d))return;e.preventDefault();if(!e.repeat)go(d)});
+$('again').onclick=e=>{e.preventDefault();cur=stopNow=0;label();dirty=true;scrollTo(0,0)};
+new ResizeObserver(size).observe(stage);size();
+R.compile(S,cam);
+window.__st=()=>[cur,stopNow,scrollY];window.__at=(i,p,q=0)=>{auto=false;born=1;draw(i+(q?hold[i]+(1-hold[i])*q*.9999:hold[i]*p*.9999));return i};
 requestAnimationFrame(loop);
 }}
 </script>
